@@ -71,5 +71,4 @@ public class MiniStatement extends JFrame implements ActionListener{
     public static void main(String[] args){
         new MiniStatement("").setVisible(true);
     }
-    
 }

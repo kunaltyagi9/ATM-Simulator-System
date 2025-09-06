@@ -84,31 +84,38 @@ public class Login extends JFrame implements ActionListener{
         
     }
     public void actionPerformed(ActionEvent ae){
-        try{        
-            if(ae.getSource()==b1){
-                Conn c1 = new Conn();
-                String cardno  = tf1.getText();
-                String pin  = pf2.getText();
-                String q  = "select * from login where cardno = '"+cardno+"' and pin = '"+pin+"'";
+    try {        
+        if(ae.getSource() == b1){
+            Conn c1 = new Conn();
+            String cardno = tf1.getText();
+            String pin = pf2.getText();
 
-                ResultSet rs = c1.s.executeQuery(q);
-                if(rs.next()){
-                    setVisible(false);
-                    new Transactions(pin).setVisible(true);
-                }else{
-                    JOptionPane.showMessageDialog(null, "Incorrect Card Number or PIN");
-                }
-            }else if(ae.getSource()==b2){
-                tf1.setText("");
-                pf2.setText("");
-            }else if(ae.getSource()==b3){
+            String q = "SELECT * FROM login WHERE cardno = ? AND pin = ?";
+            PreparedStatement ps = c1.conn.prepareStatement(q);
+            ps.setString(1, cardno);
+            ps.setString(2, pin);
+
+            ResultSet rs = ps.executeQuery();
+
+            if(rs.next()){
                 setVisible(false);
-                new Signup().setVisible(true);
+                new Transactions(pin).setVisible(true);
+            } else {
+                JOptionPane.showMessageDialog(null, "Incorrect Card Number or PIN");
             }
-        }catch(Exception e){
-            e.printStackTrace();
+
+        } else if(ae.getSource() == b2){
+            tf1.setText("");
+            pf2.setText("");
+        } else if(ae.getSource() == b3){
+            setVisible(false);
+            new Signup().setVisible(true);
         }
+    } catch(Exception e){
+        e.printStackTrace();
     }
+}
+
     public static void main(String[] args){
         new Login().setVisible(true);
     }
